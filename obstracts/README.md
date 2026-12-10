@@ -1,5 +1,7 @@
 # Obstracts
 
+![Obstracts logo](assets/logo.png)
+
 Search threat reporting, open the source posts behind an indicator, and work with structured threat intelligence from your Obstracts feeds.
 
 | Setting | Value |
