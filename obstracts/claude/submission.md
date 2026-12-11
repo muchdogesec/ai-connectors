@@ -1,5 +1,7 @@
 # Obstracts Claude directory submission
 
+![Obstracts logo](../assets/logo.png)
+
 ## Listing fields
 
 | Field | Value |
@@ -15,7 +17,7 @@
 | Support | [dogesec support portal](https://support.dogesec.com/) |
 | Publisher | Do Only Good Everyday Security |
 | Company website | [dogesec](https://www.dogesec.com/) |
-| Icon | [Obstracts icon](icon.png) |
+| Icon | [Obstracts square icon (512 × 512 PNG)](icon.png) |
 | Prerequisites | An Obstracts account and membership of a team with MCP access. The hosted Enterprise plan includes MCP. |
 | API ownership | Obstracts' first-party API |
 | Initial access | Read-only, `mcp:read` |
