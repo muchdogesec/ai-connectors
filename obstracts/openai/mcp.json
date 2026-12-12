@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "obstracts": {
+      "type": "streamable-http",
+      "url": "https://mcp.obstracts.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationServerBase": "https://management.obstracts.com/o",
+            "authorizationUrl": "https://management.obstracts.com/o/authorize/",
+            "tokenUrl": "https://management.obstracts.com/o/token/",
+            "resource": "https://mcp.obstracts.com/mcp",
+            "client": {
+              "mode": "provided",
+              "clientId": "obstracts-openai-directory",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "baseScopes": ["mcp:read"],
+            "defaultScopes": []
+          }
+        }
+      }
+    }
+  }
+}
