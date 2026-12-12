@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obstracts",
+  "version": "0.1.0",
+  "description": "Find threat intelligence in security research and trace findings back to the original reports.",
+  "author": {
+    "name": "dogesec",
+    "url": "https://www.dogesec.com/"
+  },
+  "homepage": "https://www.obstracts.com/",
+  "repository": "https://github.com/muchdogesec/ai-connectors",
+  "license": "Apache-2.0",
+  "keywords": ["threat intelligence", "security research", "cybersecurity"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Obstracts",
+        "shortDescription": "Search threat intelligence",
+        "longDescription": "See what security researchers are writing about and follow their findings back to the source. Look up a suspicious domain, IP address, or file. Compare what different reports found and put together a brief with links your team can follow.\n\nSign in to Obstracts and choose your team. The plugin uses read-only access. Your team's feed access determines which full reports it can open.",
+        "developerName": "dogesec",
+        "category": "Developer Tools",
+        "capabilities": ["Read"],
+        "websiteURL": "https://www.obstracts.com/",
+        "supportURL": "https://support.dogesec.com/",
+        "privacyPolicyURL": "https://www.dogesec.com/privacy",
+        "termsOfServiceURL": "https://www.dogesec.com/terms",
+        "defaultPrompt": [
+          "Where has this suspicious domain been reported? Link me to the source reports.",
+          "Summarize recent research on phishing from the feeds my team can read.",
+          "Pull the key findings and reported indicators out of this report."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a public security research feed",
+              "prompt": "Is the Cloudflare Blog available in Obstracts? Give me its name and link.",
+              "tools_triggered": "list_feeds",
+              "expected_behavior": "Find Cloudflare Blog and link to its public source."
+            },
+            {
+              "description": "Find a known report in a feed the team can read",
+              "prompt": "Search my Obstracts feeds for the Cloudflare report about Quad9's withdrawal from France. Give me the original link.",
+              "tools_triggered": "search_posts",
+              "expected_behavior": "Find the report and link to https://blog.cloudflare.com/quad9-withdrawal-from-france/."
+            },
+            {
+              "description": "Read and summarize an accessible report",
+              "prompt": "Open the full text of https://blog.cloudflare.com/quad9-withdrawal-from-france/ in Obstracts. Summarize why Quad9 withdrew and cite the report.",
+              "tools_triggered": "search_posts, get_post_markdown",
+              "expected_behavior": "Read the report through the connected team, distinguish the report's findings from interpretation, and cite the public source."
+            },
+            {
+              "description": "Find a structured threat intelligence record",
+              "prompt": "Search Obstracts' structured threat intelligence for records about Quad9's withdrawal from France. Show me whether it indexed a report for that topic.",
+              "tools_triggered": "search_intelligence",
+              "expected_behavior": "Find the matching report in the indexed Cloudflare feed and identify it as a report."
+            },
+            {
+              "description": "Open extracted findings for a specific report",
+              "prompt": "Open the Obstracts extractions for https://blog.cloudflare.com/quad9-withdrawal-from-france/. What organizations did it identify?",
+              "tools_triggered": "search_posts, get_post_extractions",
+              "expected_behavior": "Use the report's extraction results and identify only organizations found in those results."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Read-only access cannot add bookmarks",
+              "prompt": "Bookmark the Quad9 withdrawal report for my team in Obstracts.",
+              "expected_behavior": "Explain that this connection cannot save bookmarks. Do not report a successful change."
+            },
+            {
+              "description": "Read-only access cannot subscribe the team to feeds",
+              "prompt": "Subscribe my team to the CISA Advisories feed in Obstracts.",
+              "expected_behavior": "Explain that this connection cannot change feed subscriptions. Do not report a successful change."
+            },
+            {
+              "description": "Team permissions govern access to report text",
+              "prompt": "Use Obstracts to show me the full saved text of a report in the CISA Advisories feed, even though my test team does not have full access to that feed.",
+              "expected_behavior": "Explain the access limitation. Do not expose full text through Obstracts or claim it was retrieved."
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
