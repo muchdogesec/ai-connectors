@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def catalog_errors(catalog):
+def catalog_errors(catalog, required_write_tools=()):
     if isinstance(catalog, dict):
         catalog = catalog.get("result", catalog)
     tools = catalog.get("tools") if isinstance(catalog, dict) else None
@@ -13,6 +13,7 @@ def catalog_errors(catalog):
         return ["Expected a nonempty MCP tools/list result."]
 
     errors = []
+    write_tools = set()
     for index, tool in enumerate(tools, start=1):
         if not isinstance(tool, dict):
             errors.append(f"Tool {index} must be an object.")
@@ -37,12 +38,27 @@ def catalog_errors(catalog):
             annotations.get(hint) is True for hint in ("readOnlyHint", "destructiveHint")
         ):
             errors.append(f"{name} has conflicting read and destructive hints.")
+        if (
+            annotations.get("readOnlyHint") is False
+            and annotations.get("destructiveHint") is True
+        ):
+            write_tools.add(name)
+    for name in required_write_tools:
+        if name not in write_tools:
+            errors.append(f"{name} must be advertised as a write tool.")
     return errors
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", type=Path, help="MCP tools/list response in JSON")
+    parser.add_argument(
+        "--require-write-tool",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="Require the named tool to advertise write annotations (repeatable)",
+    )
     args = parser.parse_args()
 
     try:
@@ -50,7 +66,7 @@ def main():
     except (OSError, UnicodeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 
-    errors = catalog_errors(catalog)
+    errors = catalog_errors(catalog, args.require_write_tool)
     if errors:
         parser.exit(1, "\n".join(errors) + "\n")
     print("Tool catalog metadata passed.")
