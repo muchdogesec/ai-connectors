@@ -15,7 +15,7 @@ Search threat reporting, open the source posts behind an indicator, and work wit
 
 For a custom connection, open **Customize → Connectors**, add a custom connector, and enter the hosted MCP URL. In a managed Claude workspace, a workspace owner or an authorized admin may need to add it first.
 
-Select OAuth and use the client registration supplied by the Obstracts deployment operator. Sign in to Obstracts and select the intended team on the consent screen. The `mcp:read` scope covers research. The `mcp:write` scope is required to bookmark posts and change team subscriptions.
+Select OAuth and use the client registration supplied by the Obstracts deployment operator. Sign in to Obstracts and select the intended team on the consent screen. Approve `mcp:read` for research and `mcp:write` to bookmark posts and manage subscriptions for that team. If you previously granted Claude read-only access, reconnect and approve write access.
 
 Ask Claude to show the connected team and its subscribed feeds. An empty feed list is a valid response. Full post content follows the selected team's subscriptions and default feeds. Indicator search and discovery can also return references to posts in public feeds outside the team's subscriptions.
 
@@ -26,5 +26,7 @@ If sign-in fails, ask the deployment operator to verify the OAuth client and cal
 - “Use Obstracts to list my team's subscribed feeds. Show the feed names where available.”
 - “Search Obstracts for credential-theft reporting from the last 30 days. Show up to five matching posts with dates and source links.”
 - “Find the STIX objects extracted from [an accessible post URL or title]. Include the source link and an example of each object type found.”
+- “Find [feed name] in Obstracts and subscribe my team to it.”
+- “Unsubscribe my team from [feed name].”
 
 [Hosted MCP setup guide](https://mcp.obstracts.com/setup-prompt/prompt.md) · [Obstracts plans](https://www.obstracts.com/pricing) · [Support](https://support.dogesec.com/) · [Privacy policy](https://www.dogesec.com/privacy)
